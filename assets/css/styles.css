@@ -8,8 +8,8 @@
   --slate-deep: #243b53;
   --slate-dark: #16222e;
   --slate-soft: #5b7c99;
-  --coral: #ff6f59;
-  --coral-text: #d9442f;
+  --coral: #d09a2f;
+  --coral-text: #8a6414;
   --line: #e2e9f0;
   --bg-soft: #f5f8fb;
   --bg-alt: #eaf0f5;
@@ -109,12 +109,20 @@ strong { color: var(--slate-deep); }
   z-index: 60;
   background: #fff;
   border-bottom: 1px solid var(--line);
+  box-shadow: 0 8px 22px rgba(22, 34, 46, 0.07);
+}
+
+.site-header::before {
+  content: "";
+  display: block;
+  height: 3px;
+  background: var(--coral);
 }
 
 .header-inner {
   max-width: var(--max);
   margin: 0 auto;
-  padding: 10px 20px;
+  padding: 16px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -122,7 +130,7 @@ strong { color: var(--slate-deep); }
 }
 
 .brand { display: block; line-height: 0; }
-.brand img { display: block; width: 176px; height: auto; }
+.brand img { display: block; width: 210px; height: auto; }
 
 .site-nav {
   display: flex;
@@ -210,8 +218,16 @@ strong { color: var(--slate-deep); }
   box-shadow: 0 20px 44px rgba(22, 34, 46, 0.2);
 }
 
-.hero-panel img.mark { width: 44px; height: 44px; display: block; margin-bottom: 18px; }
-.hero-panel .eyebrow { color: #ffa597; margin-bottom: 12px; }
+.hero-panel .mark-plate {
+  display: inline-flex;
+  background: #fff;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
+}
+.hero-panel img.mark { width: 72px; height: 38px; display: block; margin: 0; }
+.hero-panel .eyebrow { color: #e6c37c; margin-bottom: 12px; }
 
 .hero-panel ul {
   list-style: none;
@@ -285,7 +301,7 @@ strong { color: var(--slate-deep); }
 .btn-ghost:hover { border-color: var(--slate); color: var(--slate); background: #fff; }
 
 .btn-coral { background: var(--coral); color: #26201d; }
-.btn-coral:hover { background: #ff8875; color: #26201d; }
+.btn-coral:hover { background: #e0b05a; color: #26201d; }
 
 /* ---------- cards ---------- */
 
@@ -347,21 +363,21 @@ strong { color: var(--slate-deep); }
   white-space: nowrap;
 }
 
-.chip--coral { background: #fff1ee; color: var(--coral-text); border-color: #f9d6ce; }
-.chip--dark { background: rgba(255, 255, 255, 0.12); color: #ffd7cf; border-color: rgba(255, 255, 255, 0.22); }
+.chip--coral { background: #fdf5e4; color: var(--coral-text); border-color: #ecd9b3; }
+.chip--dark { background: rgba(255, 255, 255, 0.12); color: #f2dfb6; border-color: rgba(255, 255, 255, 0.22); }
 
 /* ---------- notice ---------- */
 
 .notice {
-  background: #fff7f5;
-  border: 1px solid #f7d8d0;
+  background: #fdf8ec;
+  border: 1px solid #eedfbc;
   border-left: 4px solid var(--coral);
   border-radius: 10px;
   padding: 16px 18px;
   margin: 0 0 26px;
 }
 
-.notice p { font-size: 15.5px; color: #6b4438; margin: 0; }
+.notice p { font-size: 15.5px; color: #5c4a26; margin: 0; }
 .notice strong { color: #7a3a2c; }
 
 .notice--plain {
@@ -420,7 +436,7 @@ strong { color: var(--slate-deep); }
 }
 
 .band h2 { color: #fff; }
-.band .eyebrow { color: #ffa597; }
+.band .eyebrow { color: #e6c37c; }
 .band p { color: #c8d5e0; }
 .band a { color: #fff; }
 
@@ -574,7 +590,15 @@ fieldset[disabled] textarea { background: #f6f8fa; color: #7b8fa1; }
   .footer-inner { grid-template-columns: 1.4fr 1fr 1.3fr; gap: 36px; }
 }
 
-.footer-brand img { width: 168px; display: block; margin-bottom: 14px; }
+.footer-brand .logo-plate {
+  display: inline-flex;
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.22);
+}
+.footer-brand .logo-plate img { display: block; width: 200px; height: auto; margin: 0; }
 .footer-brand p { color: #a9bccb; font-size: 14.5px; max-width: 34ch; }
 
 .footer-nav { display: grid; gap: 8px; align-content: start; }
@@ -624,7 +648,15 @@ fieldset[disabled] textarea { background: #f6f8fa; color: #7b8fa1; }
 }
 
 @media (min-width: 821px) {
+  .header-inner { padding: 16px 20px; }
+}
+
+@media (max-width: 820px) {
   .header-inner { padding: 12px 20px; }
+  .brand img { width: 186px; }
+  .site-header::before { height: 3px; }
+  .footer-brand .logo-plate { padding: 14px 16px; }
+  .footer-brand .logo-plate img { width: 168px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
